@@ -1,0 +1,137 @@
+.gameover-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 13, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    animation: fadeIn 0.5s ease;
+    z-index: 10;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.gameover-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: rgba(10, 22, 48, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 40px 52px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 229, 160, 0.15);
+    min-width: 340px;
+}
+
+.gameover-icon {
+    font-size: 64px;
+    line-height: 1;
+    animation: bounce 0.7s ease;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(0);
+    }
+
+    60% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.gameover-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.gameover-player {
+    font-size: 13px;
+    color: var(--color-primary);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.gameover-score-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px 40px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+.gameover-score-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.gameover-score-value {
+    font-size: 72px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.gameover-score-runs {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+}
+
+.gameover-rating {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.gameover-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: #0a1628;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 999px;
+    margin-top: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(0, 229, 160, 0.35);
+}
+
+.gameover-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(0, 229, 160, 0.5);
+}
+
+.gameover-btn:active {
+    transform: scale(0.97);
+}

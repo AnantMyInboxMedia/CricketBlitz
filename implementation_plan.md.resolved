@@ -1,0 +1,131 @@
+# Cricket Game – React + Canvas Implementation Plan
+
+A full-featured browser cricket game with OTP verification, canvas-based gameplay, animated entities, timing-based batting mechanics, scoring, and audio.
+
+## Proposed Changes
+
+### Project Scaffold
+
+#### [NEW] Vite + React project at `c:/Users/user41/Desktop/cricket-game`
+- Bootstrap with `npx create-vite@latest ./ --template react`
+- All source files under `src/`
+
+---
+
+### File Structure
+
+```
+cricket-game/
+├── public/
+│   └── sounds/
+│       ├── bat-hit.mp3
+│       ├── crowd-cheer.mp3
+│       ├── light-clap.mp3
+│       └── wicket.mp3
+├── src/
+│   ├── App.jsx                 # Root: toggles between WelcomeModal and CricketGame
+│   ├── App.css                 # Global styles + CSS variables
+│   ├── main.jsx
+│   ├── components/
+│   │   ├── WelcomeModal.jsx    # Phone + OTP input, mock verification
+│   │   ├── WelcomeModal.css
+│   │   ├── CricketGame.jsx     # Canvas game component
+│   │   ├── CricketGame.css
+│   │   ├── Scoreboard.jsx      # React overlay: score, balls, wickets
+│   │   └── GameOver.jsx        # Game over screen with final score
+│   ├── hooks/
+│   │   └── useGameLoop.js      # requestAnimationFrame hook
+│   └── game/
+│       ├── gameState.js        # Initial state factory
+│       ├── entities.js         # Draw functions: field, batsman, bowler, ball, crowd
+│       ├── mechanics.js        # Bowling logic, hit detection, scoring
+│       └── audio.js            # Audio loader / trigger helpers
+```
+
+---
+
+### Component Details
+
+#### [NEW] `src/App.jsx`
+- State: `verified` (bool)
+- Renders `<WelcomeModal>` until OTP verified, then `<CricketGame>`
+
+#### [NEW] `src/components/WelcomeModal.jsx`
+- Step 1: Phone number input → "Send OTP" button (mock: generates random 6-digit OTP stored in state)
+- Step 2: OTP input → "Verify" button (compares entered vs generated)
+- On success: calls `onVerified()` prop
+- Premium glassmorphism modal over cricket-themed background
+
+#### [NEW] `src/components/CricketGame.jsx`
+- `canvasRef` + `useRef` for all mutable game state
+- `requestAnimationFrame` game loop: `update()` → `draw()`
+- Keyboard listener: `ArrowLeft` / `ArrowRight` / `ArrowUp`
+- Calls `setState` only for scoreboard updates (score, balls, wickets)
+- Renders `<Scoreboard>` and `<GameOver>` as overlays
+
+#### [NEW] `src/game/entities.js`
+Draw functions (take `ctx` + state):
+- `drawField(ctx)` – green pitch, boundary lines, crease markings
+- `drawCrowd(ctx, frame)` – animated crowd rows with zig-zag motion
+- `drawBowler(ctx, bowlerState)` – animated run-up + delivery
+- `drawBatsman(ctx, batsmanState)` – idle + directional swing animations
+- `drawBall(ctx, ball)` – colored circle with shadow/glow
+
+#### [NEW] `src/game/mechanics.js`
+- `startDelivery(gameRef)` – picks random direction, resets ball position
+- `detectHit(ball, keyState, hitWindow)` – checks timing vs ball position
+- `calcOutcome(timingQuality, direction, keyPressed)` – returns `{runs, isWicket}`
+- `isGameOver(state)` – returns true if balls ≥ 6 or wickets ≥ 3
+
+#### [NEW] `src/game/audio.js`
+- Preloads all 4 sounds at init
+- `playSound(name)` – `bat-hit`, `crowd-cheer`, `light-clap`, `wicket`
+
+#### [NEW] `src/components/Scoreboard.jsx`
+- Displays: Score | Balls Left | Wickets
+- Positioned as absolutely-placed overlay on canvas
+
+#### [NEW] `src/components/GameOver.jsx`
+- Shows final score, "Play Again" button → resets game state
+
+---
+
+### Game Mechanics Summary
+
+| Phase | Detail |
+|---|---|
+| Bowling | Ball spawns at bowler position, travels toward batsman at set speed |
+| Direction | Randomly: left / right / straight |
+| Hit window | Ball x in range `[hitZoneStart, hitZoneEnd]` |
+| Timing | Perfect (center of window) → 4 or 6; Good → 2/3; Late/Early → 1; No press on straight → Wicket |
+| Over limit | 6 balls per game |
+| Wicket limit | 3 wickets = game over |
+
+---
+
+## Verification Plan
+
+### Automated Tests
+None initially (no test framework pre-configured); all verification is manual.
+
+### Manual Verification (Browser)
+
+1. **Start dev server**: Run `npm run dev` inside `cricket-game/`, open `http://localhost:5173`
+2. **OTP Modal**:
+   - Enter any 10-digit phone number → click "Send OTP"
+   - Check browser console for the mock OTP code
+   - Enter the code → click "Verify"
+   - Modal should close and canvas game should appear
+3. **Gameplay**:
+   - Watch the bowler animate and ball travel toward batsman
+   - Press `ArrowLeft`, `ArrowRight`, or `ArrowUp` at different timings
+   - Verify score updates correctly in the scoreboard overlay
+   - Verify boundary animation (4/6) triggers crowd effect
+   - Let the ball pass without pressing → verify wicket is recorded
+4. **Game Over**:
+   - Play until 6 balls or 3 wickets → verify Game Over screen appears with final score
+   - Click "Play Again" → game resets and restarts
+5. **Audio** (if sounds present in `public/sounds/`):
+   - Verify bat hit sound on successful hits
+   - Verify crowd cheer on 4/6
+   - Verify wicket sound on outs

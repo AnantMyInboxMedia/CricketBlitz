@@ -1,0 +1,11 @@
+.app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(ellipse at 20% 50%, rgba(0, 229, 160, 0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(255, 107, 53, 0.07) 0%, transparent 50%),
+        #0a1628;
+}
